@@ -18,6 +18,22 @@ Status: **design only, no code yet** · Date: 13 December 2026 · Scope: Trinida
 
 Convention used throughout: **⚠ AVAILABILITY** marks a check that may not exist, or may be weak, in a given country, and is always followed by a **Fallback**.
 
+### Availability register (every check that may be missing, with its fallback)
+
+| Check | TT | JM | BB | Fallback |
+|---|---|---|---|---|
+| Government database verification of ID numbers | ✕ no public API | ✕ (NIDS verification not open to fintechs) **[confirm]** | ✕ **[confirm]** | Document authenticity + liveness + face match; NFC chip on e-passports |
+| IDV vendor template for local documents | Partial (older ID cards, driver's permit versions) | Partial (voter ID, NIDS card) | Partial (new Trident ID) | Manual document review checklist; passport-first path |
+| MRZ / NFC chip | Passports only | Passports only | Passports, some ID cards | Points removed from denominator, not penalised |
+| Tax ID validation (BIR / TRN / TIN) | ✕ | ✕ online | ✕ | Format/check-digit validation; compare with TRN card or document image |
+| Address rooftop verification | ✕ weak | ✕ weak (postcodes rarely used) | Partial (postcodes) | Community-in-region gazetteer; proof of address (utility bill, bank statement, JP letter) |
+| SIM-swap, line tenure, subscriber name match | ✕ | ✕ | ✕ | Mark unavailable; device binding; OTP possession |
+| Open banking / account-name lookup | ✕ | ✕ | ✕ | Micro-deposit; bank letter |
+| Company registry API | Online search, no stable API | Paid online search | Online search | Reviewer search with uploaded extract; certified documents from applicant |
+| Public beneficial ownership register | ✕ | ✕ | ✕ | Signed UBO declaration plus share register |
+| Domestic PEP data from vendors | Thin | Thin | Thin | WiPay PEP supplement list from Gazette and parliament sources; self-declaration |
+| Any vendor during outage | — | — | — | `status=unavailable`; case held or reviewed, **never** auto-rejected |
+
 ---
 
 ## 1. The system on one page (for the Chief Executive)
