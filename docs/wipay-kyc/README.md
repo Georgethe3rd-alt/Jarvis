@@ -15,6 +15,9 @@ Status: **design only, no code yet** · Date: 13 December 2026 · Scope: Trinida
 | 9 | 90-day MVP roadmap and synthetic test profiles | [09-roadmap-and-test-profiles.md](09-roadmap-and-test-profiles.md), [fixtures/synthetic-profiles.json](fixtures/synthetic-profiles.json) |
 | 10 | Risks, failure modes, open questions | [10-risks-and-open-questions.md](10-risks-and-open-questions.md) |
 | — | **Five decisions needed before building** | this file, section 2 |
+| 11 | **Revised scope: input is WiPay's existing KYC database**, enriched from outside sources | [11-existing-kyc-ingestion.md](11-existing-kyc-ingestion.md) |
+
+> **Scope update, 13 Dec 2026:** the platform's primary input is WiPay's existing KYC database. Section 11 describes ingestion, enrichment and the back-book run. It takes priority over the onboarding-first sequencing in sections 4 and 9.
 
 Convention used throughout: **⚠ AVAILABILITY** marks a check that may not exist, or may be weak, in a given country, and is always followed by a **Fallback**.
 
