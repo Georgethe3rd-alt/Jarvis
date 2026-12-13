@@ -16,6 +16,9 @@ Status: **design only, no code yet** · Date: 13 December 2026 · Scope: Trinida
 | 10 | Risks, failure modes, open questions | [10-risks-and-open-questions.md](10-risks-and-open-questions.md) |
 | — | **Five decisions needed before building** | this file, section 2 |
 | 11 | **Revised scope: input is WiPay's existing KYC database**, enriched from outside sources | [11-existing-kyc-ingestion.md](11-existing-kyc-ingestion.md) |
+| 12 | **Consumer vetting from public records + customer transparency portal** | [12-consumer-vetting-and-transparency.md](12-consumer-vetting-and-transparency.md) |
+
+> **Scope update 2, 13 Dec 2026:** consumers are vetted for public fraud and crime history too, and every customer can see and dispute their profile. Section 12 supersedes the consumer limits in 11.1.
 
 > **Scope update, 13 Dec 2026:** the platform's primary input is WiPay's existing KYC database. Section 11 describes ingestion, enrichment and the back-book run. It takes priority over the onboarding-first sequencing in sections 4 and 9.
 
