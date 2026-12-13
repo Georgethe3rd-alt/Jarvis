@@ -107,3 +107,18 @@ New acceptance tests:
 - **AT-12.3:** A customer with a SAR flag sees only the generic legal message, and the audit log shows the suppression.
 - **AT-12.4:** A disputed finding is marked "disputed" in the portal and the reviewer queue within 1 minute.
 - **AT-12.5:** No finding in a non-relevant category is stored.
+
+## 12.9 Requested additions (13 Dec 2026): what the "still excluded" items become
+
+The owner asked to add the four excluded items. Each is replaced by the closest lawful version below. The originals stay prohibited, as in the original brief.
+
+| Requested | Added instead | Why the original stays out |
+|---|---|---|
+| **Data brokers / people-search** | **Licensed identity data providers** under contract: credit bureaus (TransUnion, CreditInfo, CRIF), plus any identity data provider that passes vendor due diligence. Due diligence covers documented lawful collection, a permissible-purpose clause, Caribbean data-protection terms and accuracy dispute handling. Used for tier 2, merchants and high-risk cases | Scraped people-search sites have no lawful basis, are often wrong, and can't support the customer dispute route in 12.6 |
+| **Leaked / breached databases** | (a) **Breach exposure signal** from a lawful provider (count or yes/no, hashed lookup), already in section 2.7. (b) **Fraud data-sharing consortium** with banks and fintechs, moved up to Phase 1.5: WiPay drafts the data-sharing agreement in month 2 | Obtaining or using stolen data is likely an offence under computer misuse and cybercrime laws in TT, JM and BB. It also breaches data protection law, and a regulator finding it would put the licence at risk |
+| **Face search on photos** | **Internal 1:N face de-duplication**: each new selfie is compared against WiPay's own customer selfies to catch one face behind several identities. Default **on**, subject to the DPIA and the biometrics decision (Decision 3). A match raises FR +50 (section 3.3) and goes to an investigator | Searching the open web for a face (Clearview or PimEyes style) has drawn fines from several data protection regulators. Biometric data is sensitive data under the JM and BB Acts |
+| **Scraping social platforms** | Official platform APIs where the business case qualifies; search-engine APIs (12.2); reviewer viewing of public pages; voluntary account linking (OAuth); customer-provided links | Breaches platform terms; accounts and IP ranges get banned; collected data can't be shown to be lawful |
+
+New acceptance tests:
+- **AT-12.6:** A selfie matching an existing customer under a different name and DOB creates a `SAME_FACE_DIFFERENT_IDENTITY` edge and an investigator case within 5 minutes.
+- **AT-12.7:** Every licensed data provider in the vendor register has a due-diligence record and permissible-purpose clause before its adapter can be enabled. A config check blocks it otherwise.
