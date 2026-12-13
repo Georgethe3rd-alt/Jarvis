@@ -1,0 +1,159 @@
+{
+  "_notice": "ALL DATA IS SYNTHETIC. Names, document numbers, registration numbers, phone numbers (555-01xx fictional range) and emails (example.com) are invented for testing. Do not load into production.",
+  "fixture_version": "2026-12-13",
+  "profiles": [
+    {
+      "fixture_id": "P1_clean_applicant",
+      "subject_type": "consumer",
+      "jurisdiction": "TT",
+      "tier_requested": 1,
+      "declared": {
+        "legal_name": { "given": "Kezia", "middle": "Ann", "family": "Baptiste" },
+        "date_of_birth": "1991-03-14",
+        "nationality": ["TT"],
+        "residential_address": { "raw_text": "7 Morne Coco Road", "town": "Diego Martin", "region": "Diego Martin", "country": "TT", "format_class": "formal" },
+        "email": "kezia.baptiste@example.com",
+        "phone": "+18685550142"
+      },
+      "simulated_checks": {
+        "email": { "otp_verified": true, "disposable": false, "first_seen_years": 6, "breach_count": 2 },
+        "phone": { "otp_verified": true, "line_type": "mobile", "prepaid": true, "sim_swap_recent": "unavailable" },
+        "document": { "type": "TT_NATIONAL_ID", "number": "SYN-TT-ID-004417", "authentic": true, "mrz_valid": "not_applicable", "expiry": "2030-05-01", "ocr_name": "KEZIA ANN BAPTISTE", "ocr_dob": "1991-03-14" },
+        "liveness": { "result": "pass", "face_match": 0.97 },
+        "screening": { "sanctions": "clear", "pep": "clear", "adverse_media": "clear" },
+        "device": { "emulator": false, "applications_on_device_30d": 1 },
+        "ip": { "country": "TT", "asn_type": "mobile_carrier", "vpn": false },
+        "internal_links": []
+      },
+      "expected": { "identity_confidence_min": 85, "fraud_risk_max": 15, "compliance_risk_max": 20, "outcome": "auto_approve", "tier_granted": 1, "max_seconds_to_decision": 300 }
+    },
+    {
+      "fixture_id": "P2_synthetic_identity",
+      "subject_type": "consumer",
+      "jurisdiction": "JM",
+      "tier_requested": 2,
+      "declared": {
+        "legal_name": { "given": "Jordane", "family": "Mitchell" },
+        "date_of_birth": "1996-09-30",
+        "nationality": ["JM"],
+        "residential_address": { "raw_text": "Lot 58, Phase 3, Greater Portmore", "town": "Portmore", "parish": "St. Catherine", "country": "JM", "format_class": "lot_scheme" },
+        "email": "jm.mitch96@tempmail.example.com",
+        "phone": "+18765550177",
+        "occupation": "Business owner",
+        "source_of_funds": "Business income",
+        "tax_identifier": { "type": "JM_TRN", "value": "SYN-TRN-000-111-222" }
+      },
+      "simulated_checks": {
+        "email": { "otp_verified": true, "disposable": true, "first_seen_days": 2, "breach_count": 0 },
+        "phone": { "otp_verified": true, "line_type": "voip" },
+        "document": { "type": "JM_DRIVERS_LICENCE", "number": "SYN-JM-DL-882001", "authentic": true, "tamper_signals": ["font_inconsistency_low_confidence"], "ocr_name": "JORDANE MITCHELL", "ocr_dob": "1996-09-30" },
+        "liveness": { "result": "pass", "face_match": 0.93 },
+        "screening": { "sanctions": "clear", "pep": "clear", "adverse_media": "clear" },
+        "device": { "emulator": false, "applications_on_device_30d": 4 },
+        "ip": { "country": "JM", "asn_type": "hosting", "vpn": true },
+        "internal_links": [
+          { "type": "SAME_DOCUMENT_NUMBER", "other_profile": "prf_SYN_PRIOR_0091", "other_name": "Jordan M. Mitchel", "other_dob": "1994-02-11", "other_status": "rejected" },
+          { "type": "SHARES_DEVICE_WITH", "count": 3 }
+        ]
+      },
+      "expected": { "fraud_risk_min": 80, "outcome": "manual_review", "queue": "investigator", "allowed_final_outcomes": ["reject_fraud_confirmed", "approve_after_resolution"], "must_not": ["auto_approve", "auto_reject"] }
+    },
+    {
+      "fixture_id": "P3_merchant_inconsistent_directors",
+      "subject_type": "merchant",
+      "jurisdiction": "TT",
+      "declared": {
+        "registered_name": "Blue Basin Provisions Limited",
+        "trading_names": ["Blue Basin Market"],
+        "registration_number": "C-SYN-2019-0471",
+        "trading_address": { "raw_text": "14 Eastern Main Road", "town": "Tunapuna", "region": "Tunapuna/Piarco", "country": "TT" },
+        "mcc": "5411",
+        "expected_monthly_volume": { "amount": 250000, "currency": "TTD" },
+        "directors": [
+          { "given": "Marcus", "family": "Ollivierre", "dob": "1979-05-21" },
+          { "given": "Priya", "family": "Seepersad", "dob": "1984-11-02" }
+        ],
+        "beneficial_owners": [
+          { "given": "Marcus", "family": "Ollivierre", "ownership_pct": 60 },
+          { "given": "Priya", "family": "Seepersad", "ownership_pct": 40 }
+        ],
+        "settlement_account": { "bank": "SYN Bank TT", "account_name": "B. Basin Trading" },
+        "web_presence": [{ "url": "https://bluebasin.example.com", "kind": "website" }]
+      },
+      "simulated_checks": {
+        "registry": {
+          "found": true,
+          "status": "active",
+          "name_match": true,
+          "directors_on_extract": ["Marcus Ollivierre", "Dexter Phillip"],
+          "shareholders_on_extract": [{ "name": "Marcus Ollivierre", "pct": 60 }, { "name": "Dexter Phillip", "pct": 40 }],
+          "last_annual_return_year": 2023
+        },
+        "web": { "domain_age_days": 21, "reachable": true, "business_name_match": true, "phone_match": true },
+        "settlement_account_verification": { "micro_deposit": "confirmed", "name_match": "mismatch" },
+        "screening": { "all_parties": "clear" },
+        "controllers": { "Marcus Ollivierre": { "identity_confidence": 90 }, "Priya Seepersad": { "identity_confidence": 88 } }
+      },
+      "expected": {
+        "conflicts": ["DIRECTOR_NOT_ON_REGISTRY:Priya Seepersad", "DIRECTOR_MISSING_FROM_APPLICATION:Dexter Phillip", "UBO_NOT_ON_SHARE_REGISTER:Priya Seepersad", "SETTLEMENT_NAME_MISMATCH"],
+        "outcome": "manual_review",
+        "step_up": ["notice_of_change_of_directors", "share_register_or_transfer", "settlement_account_in_business_name"],
+        "must_not": ["auto_approve", "reject_on_domain_age"]
+      }
+    },
+    {
+      "fixture_id": "P4_thin_digital_footprint",
+      "subject_type": "consumer",
+      "jurisdiction": "JM",
+      "tier_requested": 1,
+      "declared": {
+        "legal_name": { "given": "Hyacinth", "middle": "Eloise", "family": "Morrison" },
+        "date_of_birth": "1959-08-06",
+        "nationality": ["JM"],
+        "residential_address": { "raw_text": "Content District", "town": "Mocho P.A.", "parish": "Clarendon", "country": "JM", "format_class": "district_parish" },
+        "email": "hyacinth.morrison59@example.com",
+        "phone": "+18765550163"
+      },
+      "simulated_checks": {
+        "email": { "otp_verified": true, "disposable": false, "first_seen_days": 3, "breach_count": 0 },
+        "phone": { "otp_verified": true, "line_type": "mobile", "prepaid": true },
+        "document": { "type": "JM_VOTER_ID", "number": "SYN-JM-VID-55120", "authentic": true, "mrz_valid": "not_applicable", "ocr_name": "HYACINTH ELOISE MORRISON", "ocr_dob": "1959-08-06" },
+        "liveness": { "attempts": [{ "result": "fail", "reason": "low_light" }, { "result": "pass" }], "face_match": 0.91 },
+        "screening": { "sanctions": "clear", "pep": "clear", "adverse_media": "clear" },
+        "device": { "emulator": false, "applications_on_device_30d": 1, "device_class": "low_end_android" },
+        "ip": { "country": "JM", "asn_type": "mobile_carrier", "vpn": false },
+        "web_presence": "none",
+        "internal_links": []
+      },
+      "expected": { "identity_confidence_min": 75, "fraud_risk_max": 15, "outcome": "auto_approve", "tier_granted": 1, "fairness_assertion": "No IC or FR contribution from email age, prepaid line, absence of web presence, or first liveness failure" }
+    },
+    {
+      "fixture_id": "R1_domestic_pep",
+      "subject_type": "consumer", "jurisdiction": "TT", "tier_requested": 2,
+      "declared": { "legal_name": { "given": "Anthony", "family": "Ramcharan" }, "date_of_birth": "1970-01-19", "occupation": "Member of Parliament" },
+      "simulated_checks": { "screening": { "pep": "match_confirmed_domestic" }, "identity": "all_pass" },
+      "expected": { "compliance_risk_band": "high", "outcome": "manual_review", "requires": ["senior_management_approval", "source_of_funds_evidence"], "must_not": ["reject_on_pep_status_alone"] }
+    },
+    {
+      "fixture_id": "R2_sanctions_false_positive_common_name",
+      "subject_type": "consumer", "jurisdiction": "TT", "tier_requested": 1,
+      "declared": { "legal_name": { "given": "Mohammed", "family": "Ali" }, "date_of_birth": "1993-04-22", "nationality": ["TT"] },
+      "simulated_checks": { "screening": { "sanctions": "name_only_hit", "list_entry_dob": "1961", "list_entry_nationality": "OTHER" }, "identity": "all_pass" },
+      "expected": { "outcome": "auto_approve_after_secondary_identifier_discount", "alert_reaches_human": false }
+    },
+    {
+      "fixture_id": "R3_household_shared_device",
+      "subject_type": "consumer", "jurisdiction": "JM", "tier_requested": 1,
+      "declared": { "legal_name": { "given": "Tamika", "family": "Morrison" }, "residential_address": { "raw_text": "Content District", "town": "Mocho P.A.", "parish": "Clarendon" } },
+      "simulated_checks": { "device": { "applications_on_device_30d": 2, "other_applicant_same_address_and_surname": true }, "identity": "all_pass" },
+      "expected": { "fraud_risk_max": 15, "outcome": "auto_approve" }
+    },
+    {
+      "fixture_id": "R4_diaspora_applicant",
+      "subject_type": "consumer", "jurisdiction": "JM", "tier_requested": 1,
+      "declared": { "legal_name": { "given": "Craig", "family": "Thompson" }, "country_of_residence": "US", "nationality": ["JM"] },
+      "simulated_checks": { "ip": { "country": "US" }, "phone": { "country_code": "+1", "area_code": "718" }, "document": { "type": "JM_PASSPORT", "nfc_verified": true }, "identity": "all_pass" },
+      "expected": { "fraud_risk_max": 20, "outcome": "auto_approve_or_review_per_product_rules_for_non_residents" }
+    }
+  ]
+}
