@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const crypto = require('crypto');
+const { signatureGuard, createWebhookHandler, startJobRunner } = require('./allfours-forward');
 const path = require('path');
 const fs = require('fs');
 const { startHeartbeat, ensureTables } = require("./heartbeat");
@@ -126,37 +126,16 @@ app.get('/dashboard/*', (req, res) => res.sendFile(path.join(__dirname, '..', 'p
 // ─── WhatsApp Webhook ───────────────────────────────────────
 app.get('/webhook', verifyWebhook);
 
-let _appSecretWarned = false;
-app.post('/webhook', publicLimiter, (req, res, next) => {
-  try {
-    const secretRow = db.prepare('SELECT value FROM config WHERE key = ?').get('whatsapp_app_secret');
-    const appSecret = secretRow ? secretRow.value : null;
-    if (appSecret && req.rawBody) {
-      const sig = req.headers['x-hub-signature-256'];
-      if (!sig) {
-        console.warn('[WEBHOOK] Missing X-Hub-Signature-256 header');
-        return res.status(403).json({ error: 'Missing signature' });
-      }
-      const expected = 'sha256=' + crypto.createHmac('sha256', appSecret).update(req.rawBody).digest('hex');
-      if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
-        console.warn('[WEBHOOK] Invalid signature');
-        return res.status(403).json({ error: 'Invalid signature' });
-      }
-    } else if (!appSecret && !_appSecretWarned) {
-      console.warn('[WEBHOOK] No whatsapp_app_secret configured — signature verification disabled');
-      _appSecretWarned = true;
-    }
-  } catch (err) {
-    logError(err.message, err.stack, { handler: 'webhook-signature' });
-  }
-  next();
-});
+app.post('/webhook', publicLimiter, signatureGuard(() => getConfig('whatsapp_app_secret') || process.env.WHATSAPP_APP_SECRET));
+app.post('/webhook', createWebhookHandler({
+  getForwardUrl: () => process.env.ALLFOURS_FORWARD_URL || '',
+  parseWebhook,
+  processIncoming,
+}));
+startJobRunner({url:process.env.ALLFOURS_FORWARD_URL, secret:process.env.ALLFOURS_JOB_SECRET});
 
-app.post('/webhook', async (req, res) => {
-  res.sendStatus(200);
-
+async function processIncoming(msg) {
   try {
-    const msg = parseWebhook(req.body);
     if (!msg) return;
 
     // ─── FIX #1: Define phone FIRST, before any handlers use it ───
@@ -518,7 +497,7 @@ app.post('/webhook', async (req, res) => {
   } catch (err) {
     logError(err.message, err.stack, { handler: 'webhook-post' });
   }
-});
+}
 
 // ─── Voice Calls (Twilio) ───────────────────────────────────
 app.use('/voice', callRouter);
