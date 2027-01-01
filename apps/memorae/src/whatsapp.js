@@ -1,7 +1,9 @@
 const axios = require('axios');
 const db = require('./db');
 
-const GRAPH_API = 'https://graph.facebook.com/v19.0';
+const apiVersion = getConfig('whatsapp_api_version') || 'v27.0';
+if (!/^v\d+\.\d+$/.test(apiVersion)) throw new Error('Invalid WHATSAPP_API_VERSION');
+const GRAPH_API = 'https://graph.facebook.com/' + apiVersion;
 
 function getConfig(key) {
   const row = db.prepare('SELECT value FROM config WHERE key = ?').get(key);
@@ -73,12 +75,12 @@ async function markAsRead(messageId) {
 }
 
 function verifyWebhook(req, res) {
-  const verifyToken = getConfig('whatsapp_verify_token') || process.env.WHATSAPP_VERIFY_TOKEN || 'jarvis-verify-2026';
+  const verifyToken = getConfig('whatsapp_verify_token') || process.env.WHATSAPP_VERIFY_TOKEN;
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
   const challenge = req.query['hub.challenge'];
 
-  if (mode === 'subscribe' && token === verifyToken) {
+  if (verifyToken && mode === 'subscribe' && token === verifyToken) {
     console.log('[WA] Webhook verified');
     return res.status(200).send(challenge);
   }
